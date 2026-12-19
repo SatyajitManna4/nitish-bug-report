@@ -1,0 +1,143 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Controllers\BaseController;
+use CodeIgniter\HTTP\ResponseInterface;
+use App\Models\BugModel;
+use App\Models\UserModel;
+
+class Auth extends BaseController
+{
+    public function index()
+    {
+        //
+    
+
+    }
+    // show login page
+    public function login_page()
+    {
+        //
+        return view('login');
+        
+    }
+    // show registration page
+    public function registration_page()
+    {
+        //
+        return view('register');
+        
+    }
+    // navigate login to register
+    public function goToRegister()
+    {
+        //
+        return view('register');
+        
+    }
+    
+    // store registration data
+    public function store(){
+        // sesssion for login
+        // if(!session()->get('logged_in')){
+        //     return redirect()->to('login_page/');
+        // }
+
+    $rules = [
+    'users_name'     => 'required|min_length[3]',
+    'users_email'    => 'required|valid_email|is_unique[users.users_email]',
+    'users_password' => 'required|min_length[4]',
+    'users_role'     => 'required|in_list[reporter,developer,lead]',
+    ];
+
+    if (!$this->validate($rules)) {
+    return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+    }
+
+        $userModel = new UserModel();
+
+        $data = [
+        'users_name' => $this->request->getPost('users_name'),
+        'users_email' => $this->request->getPost('users_email'),
+        'users_password' => password_hash($this->request->getPost('users_password'), PASSWORD_DEFAULT),
+        'users_role' => $this->request->getPost('users_role'),
+        ];
+
+        $userModel->insert($data);
+
+        return "data submitted successfully !";
+
+    }
+
+
+    public function authenticate(){
+        $model = new UserModel();
+
+        $users_email = $this->request->getPost('users_email');
+        $users_password = $this->request->getPost('users_password');
+        $user = $model->where('users_email',$users_email)->first();
+        if($user && password_verify($users_password,$user['users_password'])){
+            session()->regenerate();
+            session()->set([
+                'users_id'=>$user['users_id'],
+                'users_role'=>$user['users_role'],
+                'logged_in'=>true,
+            ]);
+            if ($user['users_role'] == 'reporter'){
+                return redirect()->to('reporter');
+            }
+            if ($user['users_role'] == 'developer'){
+                return redirect()->to('developer');
+            }
+            if ($user['users_role'] == 'lead'){
+                return redirect()->to('lead');
+            }
+            
+        }else{
+            return redirect()->to('login_page/')->with('error','wrong user');
+        }
+
+        }
+
+    public function logout(){
+        session()->set('logged_in',false);
+        return redirect()->to('login_page');
+        }
+
+
+    public function reporter(){
+        // sesssion for login
+        if(!session()->get('logged_in')){
+            return redirect()->to('login_page/');
+        }
+        return view('reporter');
+        }
+
+    public function developer(){
+        // sesssion for login
+        if(!session()->get('logged_in')){
+            return redirect()->to('login_page/');
+        }
+        return view('developer');
+        }
+
+    public function lead(){
+        // sesssion for login
+        if(!session()->get('logged_in')){
+            return redirect()->to('login_page/');
+        }
+        return view('lead');
+        }
+
+
+        // public function add_bug(){
+        //     return view('new_bug');
+        // }
+
+    
+}
+
+
+
+
