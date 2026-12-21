@@ -106,26 +106,26 @@ class Auth extends BaseController
         }
 
 
-    public function reporter(){
-        // sesssion for login
-        if(!session()->get('logged_in')){
-            return redirect()->to('login_page/');
-        }
-        return view('reporter');
-        }
+    // public function reporter(){
+    //     // sesssion for login
+    //     if(!session()->get('logged_in')){
+    //         return redirect()->to('login_page/');
+    //     }
+    //     return view('reporter');
+    //     }
 
     public function developer(){
         // sesssion for login
-        if(!session()->get('logged_in')){
-            return redirect()->to('login_page/');
+        if (!session()->get('logged_in') || session()->get('users_role') !== 'developer'){
+            return redirect()->to('login_page');
         }
         return view('developer');
         }
 
     public function lead(){
         // sesssion for login
-        if(!session()->get('logged_in')){
-            return redirect()->to('login_page/');
+        if (!session()->get('logged_in') || session()->get('users_role') !== 'lead'){
+            return redirect()->to('login_page');
         }
         return view('lead');
         }

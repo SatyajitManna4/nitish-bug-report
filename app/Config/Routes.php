@@ -16,8 +16,8 @@ $routes->get('goToRegister/', 'Auth::goToRegister');
 $routes->post('store/','Auth::store');
 
 
-$routes->get('reporter/','Auth::reporter');
-$routes->get('developer/','Auth::developer');
+// $routes->get('reporter/','Auth::reporter');
+// $routes->get('developer/','Auth::developer');
 $routes->get('lead/','Auth::lead');
 
 // get(login) -> to navigate login form
@@ -29,14 +29,29 @@ $routes->post('login/','Auth::authenticate');
 // destroy the session
 $routes->get('logout/','Auth::logout');
 
+
 // $routes->get('new_bug/','Auth::add_bug');
 
 
 
 
 // -----------------------------REPORTER CONTROLLER ROUTES--------------------------
+
 $routes->get('new_bug/','ReporterController::new_bug');
-$routes->get('add_bug/','ReporterController::add_bug');
+$routes->post('add_bug/','ReporterController::add_bug');
+// $routes->get('reporter_data','ReporterController::reporter_data');
+
+// to show reporter dashboard with store data
+$routes->get('reporter/','ReporterController::reporter_data');
+
+
+// -----------------------------DEVELOPER CONTROLLER ROUTES--------------------------
+
+// $routes->get('developer_data/','DeveloperController::developer_data');
+// to show developer dashboard with store data
+$routes->get('developer/','DeveloperController::developer_data');
+$routes->get('developer/edit/(:num)','DeveloperController::developer_edit/$1');
+$routes->post('developer/update/(:num)','DeveloperController::developer_update/$1');
 
 
 

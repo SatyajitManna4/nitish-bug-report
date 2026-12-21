@@ -14,6 +14,11 @@
         <input type="text" name="bugs_title" required>
         <br><br>
 
+        <label>BUG DESCRIPTION</label>
+        <br><br>
+        <textarea name="bugs_steps_to_reproduce" rows="4" cols="20"></textarea>
+        <br><br>
+
         <labeL>SEVERITY</labeL>
         <br><br>
         <select name="bugs_severity" required>
@@ -27,15 +32,15 @@
         <labeL>STATUS</labeL>
         <br><br>
         <select name="bugs_status" required>
-            <option value="Select Status">Select Status</option>
-            <?php if (session()->get('role') === 'reporter'): ?>
+            <option value="">Select Status</option>
+            <?php if (session()->get('users_role') === 'reporter'): ?>
             <option value="open">open</option>
             <?php endif; ?>
-            <?php if (session()->get('role') === 'developer'): ?>
+            <?php if (session()->get('users_role') === 'developer'): ?>
             <option value="claimed">claimed</option>
             <option value="fixed">fixed</option>
             <?php endif; ?>
-            <?php if (session()->get('role') === 'reporter'): ?>
+            <?php if (session()->get('users_role') === 'lead'): ?>
             <option value="reopen">reopen</option>
             <option value="closed">closed</option>
             <?php endif; ?>
