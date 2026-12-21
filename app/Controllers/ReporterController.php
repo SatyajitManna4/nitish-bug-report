@@ -21,13 +21,13 @@ class ReporterController extends BaseController
         return view('new_bug');
     }
 
-    public function reporter(){
-        // sesssion for login
-        if (!session()->get('logged_in') || session()->get('users_role') !== 'reporter'){
-            return redirect()->to('login_page');
-        }
-        return view('reporter');
-        }
+    // public function reporter(){
+    //     // sesssion for login
+    //     if (!session()->get('logged_in') || session()->get('users_role') !== 'reporter'){
+    //         return redirect()->to('login_page');
+    //     }
+    //     return view('reporter');
+    //     }
 
 
     public function add_bug(){
@@ -60,6 +60,7 @@ class ReporterController extends BaseController
 
         $bugModel->insert($data);
 
+        return redirect()->to('reporter')->with('success','bug successfully added !!');
         return "bug submitted successfully !";
 
     }

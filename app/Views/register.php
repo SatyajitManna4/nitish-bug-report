@@ -3,9 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
+    <title>Registration Page</title>
 </head>
 <body>
+        <?php if (session()->getFlashdata('success')): ?>
+        <p style="color: green;"><?= esc(session()->getFlashdata('success')) ?></p>
+        <?php endif; ?>
+
+        <?php if (session()->getFlashdata('error')): ?>
+            <p style="color: red;"><?= esc(session()->getFlashdata('error')) ?></p>
+        <?php endif; ?>
+
+
     <form action="<?=site_url('store/')?>" method="post">
         <?=csrf_field() ?>
         <label>NAME</label>

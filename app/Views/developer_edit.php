@@ -6,7 +6,7 @@
     <title>BUG STATUS CLAIM PAGE</title>
 </head>
 <body>
-    <h1>BUG STATUS CLAIM PAGE</h1>
+    <h1>BUG STATUS CLAIM PAGE FOR DEVELOPER</h1>
     <form action="<?=site_url('developer/update/'.$bug['bugs_id'])?>" method="post">
         <?=csrf_field() ?>       
         <labeL>STATUS</labeL>
@@ -14,12 +14,13 @@
         <select name="bugs_status" required>
         <option value="">Select Status</option>
         <?php if (session()->get('users_role') === 'developer'): ?>
-            <?php if ($bug['bugs_status'] === 'open'): ?>
-                <option value="claimed">claimed</option>
-            <?php elseif ($bug['bugs_status'] === 'claimed'): ?>
-                <option value="fixed">fixed</option>
-            <?php endif; ?>
+        <?php if (in_array($bug['bugs_status'], ['open', 'reopen'], true)): ?>
+            <option value="claimed">Claimed</option>
+        <?php elseif ($bug['bugs_status'] === 'claimed'): ?>
+            <option value="fixed">Fixed</option>
         <?php endif; ?>
+        <?php endif; ?>
+
         </select>
         <br><br>
 

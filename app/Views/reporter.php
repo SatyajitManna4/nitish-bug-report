@@ -9,6 +9,14 @@
 
 <h1>welcome to Repoerter Dashboard</h1>
 
+<?php if (session()->getFlashdata('success')): ?>
+    <p style="color: green;"><?= esc(session()->getFlashdata('success')) ?></p>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('error')): ?>
+    <p style="color: red;"><?= esc(session()->getFlashdata('error')) ?></p>
+<?php endif; ?>
+
 <div class="nav">
     <div class="left">
         BUG RECORDS

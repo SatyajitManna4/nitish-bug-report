@@ -12,7 +12,7 @@ class BugModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['bugs_reporter_id','bugs_title','bugs_severity','bugs_steps_to_reproduce','bugs_status','bugs_reason'];
+    protected $allowedFields    = ['bugs_reporter_id','bugs_developer_id','bugs_lead_id','bugs_title','bugs_severity','bugs_steps_to_reproduce','bugs_status','bugs_reason'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;

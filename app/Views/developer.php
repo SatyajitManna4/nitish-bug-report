@@ -18,6 +18,15 @@
     </div>
 </div>
 
+   <?php if (session()->getFlashdata('success')): ?>
+    <p style="color: green;"><?= esc(session()->getFlashdata('success')) ?></p>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('error')): ?>
+    <p style="color: red;"><?= esc(session()->getFlashdata('error')) ?></p>
+<?php endif; ?>
+
+
 <div class="table">
     <table border="2" cellpadding="9px">
         <tr>
