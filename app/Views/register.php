@@ -23,7 +23,7 @@
         <label>role</label>
         <br><br>
         <select name="users_role" id="">
-            <option value="selcet role">select role</option>
+            <option value="">select role</option>
             <option value="reporter">reporter</option>
             <option value="developer">developer</option>
             <option value="lead">lead</option>

@@ -8,22 +8,47 @@
 <body>
 
 <h1>welcome to Repoerter Dashboard</h1>
-<div class="register">
-    <table>
+
+<div class="nav">
+    <div class="left">
+        BUG RECORDS
+    </div>
+    <div class="right">
+        <a href="<?= site_url('new_bug/')?>">NEW BUG</a>
+        <a href="<?=site_url('logout') ?>">LOGOUT</a>
+    </div>
+</div>
+
+<div class="table">
+    <table border="2" cellpadding="9px">
         <tr>
             <th>BUG TITLE</th>
+            <th>BUG DESCRIPTION</th>
             <th>SEVERITY</th>
             <th>STATUS</th>
         </tr>
-        <tr>
-            td
-        </tr>
-    </table>
-    <br>
-    <a href="<?= site_url('new_bug/')?>">NEW BUG</a>
+        
+        <?php if (!empty($bugrecords)): ?>
+            <?php foreach($bugrecords as $bug): ?>
+                <tr>
+                    <td><?= esc($bug['bugs_title']) ?></td>
+                    <td><?= esc($bug['bugs_steps_to_reproduce']) ?></td>
+                    <td><?= esc($bug['bugs_severity']) ?></td>
+                    <td><?= esc($bug['bugs_status']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        <?php else:?>
+            <tr>
+                <td colspan="9">no bug found</td>
+            </tr>
+        <?php endif; ?>
 
+
+
+
+    </table>
 </div>
-<br><br>
-<a href="<?=site_url('logout') ?>">logout</a>
+
+
 </body>
 </html>

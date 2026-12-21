@@ -15,17 +15,65 @@ class ReporterController extends BaseController
     }
 
     public function new_bug(){
-        if(!session()->get('logged_in')){
-            return redirect()->to('login_page/');
+        if (!session()->get('logged_in') || session()->get('users_role') !== 'reporter'){
+            return redirect()->to('login_page');
         }
         return view('new_bug');
     }
 
     public function reporter(){
         // sesssion for login
-        if(!session()->get('logged_in')){
-            return redirect()->to('login_page/');
+        if (!session()->get('logged_in') || session()->get('users_role') !== 'reporter'){
+            return redirect()->to('login_page');
         }
         return view('reporter');
         }
+
+
+    public function add_bug(){
+        if (!session()->get('logged_in') || session()->get('users_role') !== 'reporter'){
+            return redirect()->to('login_page');
+        }
+        
+
+
+        $rules = [
+        'bugs_title' => 'required|min_length[4]',
+        'bugs_steps_to_reproduce' => 'required|min_length[4]',
+        'bugs_severity' => 'required|in_list[high,low,critical,medium]',
+        'bugs_status' => 'required|in_list[open,claimed,fixed,reopen,closed]',
+    ];
+
+        if (!$this->validate($rules)) {
+        return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+    }
+
+        $bugModel = new BugModel();
+
+        $data = [
+        'bugs_reporter_id' => session()->get('users_id'),
+        'bugs_title' => $this->request->getPost('bugs_title'),
+        'bugs_steps_to_reproduce' => $this->request->getPost('bugs_steps_to_reproduce'),
+        'bugs_severity' => $this->request->getPost('bugs_severity'),
+        'bugs_status' => $this->request->getPost('bugs_status'),
+        ];
+
+        $bugModel->insert($data);
+
+        return "bug submitted successfully !";
+
+    }
+
+    public function reporter_data(){
+        if (!session()->get('logged_in') || session()->get('users_role') !== 'reporter'){
+            return redirect()->to('login_page');
+        }
+
+        $bugModel = new BugModel();
+
+        $bugrecord = $bugModel->orderBy('bugs_id','DESC')->findAll();
+        return view('reporter',['bugrecords'=>$bugrecord]);
+
+
+    }
 }
