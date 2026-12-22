@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=\, initial-scale=1.0">
     <title>Developer Dashboard</title>
+    <link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
 </head>
 <body>
 

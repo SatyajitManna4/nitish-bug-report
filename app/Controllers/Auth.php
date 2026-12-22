@@ -65,6 +65,7 @@ class Auth extends BaseController
         ];
 
         $userModel->insert($data);
+        return redirect()->to('registration_page')->with('success','you have registered successfull !!');
 
         return "data submitted successfully !";
 
@@ -85,13 +86,13 @@ class Auth extends BaseController
                 'logged_in'=>true,
             ]);
             if ($user['users_role'] == 'reporter'){
-                return redirect()->to('reporter');
+                return redirect()->to('reporter')->with('success','successfully login as a reporter !!');
             }
             if ($user['users_role'] == 'developer'){
-                return redirect()->to('developer');
+                return redirect()->to('developer')->with('success','successfully login as a developer !!');
             }
             if ($user['users_role'] == 'lead'){
-                return redirect()->to('lead');
+                return redirect()->to('lead')->with('success','successfully login as a lead !!');
             }
             
         }else{
@@ -102,7 +103,7 @@ class Auth extends BaseController
 
     public function logout(){
         session()->set('logged_in',false);
-        return redirect()->to('login_page');
+        return redirect()->to('login_page')->with('success','logout done successfully !!');
         }
 
 

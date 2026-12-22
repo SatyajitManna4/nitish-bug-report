@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\BugModel;
+use CodeIgniter\Database\RawSql;
 
 class DeveloperController extends BaseController
 {
@@ -50,10 +51,10 @@ class DeveloperController extends BaseController
             return redirect()->to('login_page');
         }
 
-
         $bugRecord = new BugModel();
         $bug = [
             'bugs_status' => $this->request->getPost('bugs_status'),
+            'bugs_updated_at'=>new RawSql('CURRENT_TIMESTAMP'),
         ];
         $bug = $bugRecord->update($bugs_id,$bug);
         return redirect()->to('developer')->with('success','status updated successfully !!');

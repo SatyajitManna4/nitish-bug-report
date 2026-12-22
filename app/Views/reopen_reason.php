@@ -8,12 +8,17 @@
 <body>
     <h2>REOPEN REASON</h2>
 
-    <form action="<?= site_url('reopen/')?>" method="post">
-        <label>REOPEN</label>
+    <?php if (session()->getFlashdata('error')): ?>
+        <p style="color: red;"><?= session()->getFlashdata('error') ?></p>
+    <?php endif; ?>
+
+    <form action="<?= site_url('lead/reopen_submit/' . $bug['bugs_id']) ?>" method="post">
+        <?= csrf_field() ?>
+        <label for="bugs_reason">REOPEN</label>
         <br><br>
-        <textarea name="bugs_reason" rows="9" cols="8" id=""></textarea>
-        <button type="submit">submit</button>
+        <textarea name="bugs_reason" id="bugs_reason" rows="9" cols="30" required></textarea>
+        <br><br>
+        <button type="submit">Submit</button>
     </form>
-    
 </body>
 </html>

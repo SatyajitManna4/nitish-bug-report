@@ -10,12 +10,17 @@ class CreateBugsTable extends Migration
     public function up()
     {
         $this->forge->addField([
-            'bugs_id' => [
+            'bugs_slno' => [
                 'type'           => 'INT',
                 'constraint'     => 11,
-                'auto_increment' => true,
                 'unsigned'       => true,
+                'auto_increment' => true,
+                'unique'=>true,
             ],
+            'bugs_id' => [
+                'type'       => 'VARCHAR',
+                'constraint' => 20,],
+                
             'bugs_reporter_id' => [
                 'type'       => 'INT',
                 'constraint' => 11,
@@ -62,8 +67,10 @@ class CreateBugsTable extends Migration
             ],
             'bugs_updated_at' => [
                 'type'    => 'TIMESTAMP',
-                'default' => new RawSql('CURRENT_TIMESTAMP'),
+                'null'    => true,
+                'default' => null,
             ],
+
         ]);
 
         $this->forge->addKey('bugs_id', true);
