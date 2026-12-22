@@ -4,10 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=\, initial-scale=1.0">
     <title>Repoerter Dashboard</title>
+    <link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
 </head>
 <body>
 
 <h1>welcome to Repoerter Dashboard</h1>
+
+<?php if (session()->getFlashdata('success')): ?>
+    <p style="color: green;"><?= esc(session()->getFlashdata('success')) ?></p>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('error')): ?>
+    <p style="color: red;"><?= esc(session()->getFlashdata('error')) ?></p>
+<?php endif; ?>
 
 <div class="nav">
     <div class="left">

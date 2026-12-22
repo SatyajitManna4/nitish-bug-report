@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=\, initial-scale=1.0">
     <title>Developer Dashboard</title>
+    <link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
 </head>
 <body>
 
@@ -17,6 +18,15 @@
         <a href="<?=site_url('logout') ?>">LOGOUT</a>
     </div>
 </div>
+
+   <?php if (session()->getFlashdata('success')): ?>
+    <p style="color: green;"><?= esc(session()->getFlashdata('success')) ?></p>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('error')): ?>
+    <p style="color: red;"><?= esc(session()->getFlashdata('error')) ?></p>
+<?php endif; ?>
+
 
 <div class="table">
     <table border="2" cellpadding="9px">

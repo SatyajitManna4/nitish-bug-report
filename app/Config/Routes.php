@@ -18,7 +18,7 @@ $routes->post('store/','Auth::store');
 
 // $routes->get('reporter/','Auth::reporter');
 // $routes->get('developer/','Auth::developer');
-$routes->get('lead/','Auth::lead');
+// $routes->get('lead/','Auth::lead');
 
 // get(login) -> to navigate login form
 $routes->get('login/','Auth::lead');
@@ -55,3 +55,17 @@ $routes->post('developer/update/(:num)','DeveloperController::developer_update/$
 
 
 
+// -----------------------------LEAD CONTROLLER ROUTES--------------------------
+
+
+// to show developer dashboard with store data
+$routes->get('lead_data/','LeadController::lead_data');
+$routes->get('lead/','LeadController::lead_data');
+$routes->get('lead/edit/(:num)','LeadController::lead_edit/$1');
+$routes->post('lead/update/(:num)','LeadController::lead_update/$1');
+$routes->get('reopen/','LeadController::reopen');
+
+
+
+$routes->get('lead/reopen/(:num)', 'LeadController::reopen_form/$1');
+$routes->post('lead/reopen_submit/(:num)', 'LeadController::reopen_submit/$1');

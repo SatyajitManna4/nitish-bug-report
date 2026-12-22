@@ -10,12 +10,17 @@ class CreateBugsTable extends Migration
     public function up()
     {
         $this->forge->addField([
-            'bugs_id' => [
+            'bugs_slno' => [
                 'type'           => 'INT',
                 'constraint'     => 11,
-                'auto_increment' => true,
                 'unsigned'       => true,
+                'auto_increment' => true,
+                'unique'=>true,
             ],
+            'bugs_id' => [
+                'type'       => 'VARCHAR',
+                'constraint' => 20,],
+                
             'bugs_reporter_id' => [
                 'type'       => 'INT',
                 'constraint' => 11,
@@ -27,6 +32,13 @@ class CreateBugsTable extends Migration
                 'unsigned'   => true,
                 'null'       => true,
             ],
+            'bugs_lead_id' => [
+                'type'       => 'INT',
+                'constraint' => 11,
+                'unsigned'   => true,
+                'null'       => true,
+            ],
+            
             'bugs_title' => [
                 'type'       => 'VARCHAR',
                 'constraint' => 100,
@@ -55,13 +67,17 @@ class CreateBugsTable extends Migration
             ],
             'bugs_updated_at' => [
                 'type'    => 'TIMESTAMP',
-                'default' => new RawSql('CURRENT_TIMESTAMP'),
+                'null'    => true,
+                'default' => null,
             ],
+
         ]);
 
         $this->forge->addKey('bugs_id', true);
         $this->forge->addForeignKey('bugs_reporter_id', 'users', 'users_id', 'CASCADE','RESTRICT');
         $this->forge->addForeignKey('bugs_developer_id', 'users', 'users_id','SET NULL', 'RESTRICT');
+        $this->forge->addForeignKey('bugs_lead_id', 'users', 'users_id','SET NULL', 'RESTRICT');
+        
         $this->forge->createTable('bugs');
     }
 
