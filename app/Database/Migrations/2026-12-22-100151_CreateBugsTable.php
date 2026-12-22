@@ -47,6 +47,7 @@ class CreateBugsTable extends Migration
                 'type'       => 'ENUM',
                 'constraint' => ['high','low','critical','medium'],
                 'default'    => 'low',
+                'null'       =>false,
             ],
             'bugs_steps_to_reproduce' => [
                 'type' => 'TEXT',
@@ -55,6 +56,7 @@ class CreateBugsTable extends Migration
                 'type'       => 'ENUM',
                 'constraint' => ['open','reopen','claimed','fixed','closed'],
                 'default'    => 'open',
+                'null'       =>false,
             ],
             'bugs_reason' => [
                 'type'       => 'VARCHAR',

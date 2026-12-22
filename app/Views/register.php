@@ -11,12 +11,32 @@
         <h2>Register</h2>
 
         <?php if (session()->getFlashdata('success')): ?>
+    <div class="alert alert-success"><?= esc(session()->getFlashdata('success')) ?></div>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('error')): ?>
+    <div class="alert alert-error"><?= esc(session()->getFlashdata('error')) ?></div>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('errors')): ?>
+    <div class="alert alert-error">
+        <ul>
+            <?php foreach (session()->getFlashdata('errors') as $error): ?>
+                <li><?= esc($error) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+<?php endif; ?>
+
+
+
+        <!-- <?php if (session()->getFlashdata('success')): ?>
             <div class="alert alert-success"><?= esc(session()->getFlashdata('success')) ?></div>
         <?php endif; ?>
 
         <?php if (session()->getFlashdata('error')): ?>
             <div class="alert alert-error"><?= esc(session()->getFlashdata('error')) ?></div>
-        <?php endif; ?>
+        <?php endif; ?> -->
 
         <form action="<?= site_url('store/') ?>" method="post">
             <?= csrf_field() ?>

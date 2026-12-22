@@ -34,6 +34,39 @@ class ReporterController extends BaseController
         if (!session()->get('logged_in') || session()->get('users_role') !== 'reporter'){
             return redirect()->to('login_page');
         }
+
+
+        // $rules =[
+        //     'bugs_title'=>[
+        //         'rules'=>'required|min_length[4]',
+        //         'errors'=>[
+        //             'required'=>'title is requied',
+        //         ],
+        //     ],
+        //     'bugs_steps_to_reproduce'=>[
+        //         'rules'=>'required|min_length[4]',
+        //         'errors'=>[
+        //             'required'=>'description is requied',
+        //         ],
+        //     ],
+
+        //     'bugs_severity' => [
+        //         'rules'  => 'required|in_list[low,medium,high,critical]',
+        //         'errors' => [
+        //             'required' => 'Please select a severity level.',
+        //             'in_list'  => 'Invalid severity value detected.'
+        //         ]
+        //     ],
+        //     'bugs_status' => [
+        //         'rules'  => 'required|in_list[open,claimed,fixed,reopen,closed]',
+        //         'errors' => [
+        //             'required' => 'Please select a valid status.',
+        //             'in_list'  => 'Invalid status value detected.'
+        //         ]
+        //     ]
+
+        // ];
+
         
 
 
@@ -61,7 +94,7 @@ class ReporterController extends BaseController
         $bugModel->insert($data);
 
         return redirect()->to('reporter')->with('success','bug successfully added !!');
-        return "bug submitted successfully !";
+        // return "bug submitted successfully !";
 
     }
 
