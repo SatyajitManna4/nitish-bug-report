@@ -61,12 +61,14 @@ class Auth extends BaseController
             ]
         ],
         'users_password' => [
-            'rules'  => 'required|min_length[8]|max_length[255]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/]',
+            'rules'  => 'required|min_length[8]|max_length[255]',
             'errors' => [
                 'required'    => 'Password is required.',
                 'min_length'  => 'Password must be at least 8 characters long.',
                 'regex_match' => 'Password must include uppercase, lowercase, a number, and a special character.',
             ]
+            // pattern for password
+            // |regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/]
         ],
         'users_role' => [
             'rules'  => 'required|in_list[reporter,developer,lead]',

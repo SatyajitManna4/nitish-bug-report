@@ -173,7 +173,7 @@
             <button type="submit">Submit</button>
         </form>
     </div>
-
+<!-- 
     <script>
         document.getElementById('bugForm').addEventListener('submit', function(e) {
             let isValid = true;
@@ -236,6 +236,6 @@
                 e.preventDefault();
             }
         });
-    </script>
+    </script> -->
 </body>
 </html>
