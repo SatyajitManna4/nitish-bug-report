@@ -36,11 +36,26 @@
             color: #333;
             background: none;
         }
+
+        .validation-errors {
+            background-color: #fdecea;
+            color: #b71c1c;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+            padding: 10px 15px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .validation-errors ul {
+            margin: 0;
+            padding-left: 18px;
+        }
     </style>
 </head>
 <body>
     <div class="auth-card">
-        <h2>Login</h2>
+        <h2>LOGIN PAGE</h2>
         
         <?php if (session()->getFlashdata('error')): ?>
             <div class="alert alert-error"><?= esc(session()->getFlashdata('error')) ?></div>
@@ -48,6 +63,14 @@
 
         <form action="<?= site_url('login/') ?>" method="post">
             <?= csrf_field() ?>
+
+            <!-- <?php if (isset($validation)): ?>
+        <div class="validation-errors">
+            <?= $validation->listErrors() ?>
+        </div>
+    <?php endif; ?> -->
+
+
             <div class="form-group">
                 <label>Email</label>
                 <input type="email" name="users_email" value="<?= old('users_email') ?>" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" title="Please enter a valid email with a domain extension (e.g., .com)" required placeholder="xyz@gmail.com">

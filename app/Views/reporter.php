@@ -34,7 +34,7 @@
     </style>
 </head>
 <body>
-    <h1>Welcome to Reporter Dashboard</h1>
+    <h1>WELCOME TO REPORTER DASHBOARD</h1>
 
     <?php if (session()->getFlashdata('success')): ?>
         <div class="alert alert-success">
