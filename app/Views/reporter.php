@@ -61,10 +61,10 @@
     <div class="table">
         <table border="2" cellpadding="9px">
             <tr>
-                <th>BUG TITLE</th>
-                <th>BUG DESCRIPTION</th>
-                <th>SEVERITY</th>
-                <th>STATUS</th>
+                <th>BUGS TITLE</th>
+                <th>BUGS DESCRIPTION</th>
+                <th>BUGS SEVERITY</th>
+                <th>BUGS STATUS</th>
                 
             </tr>
             <?php if (!empty($bugrecords)): ?>
