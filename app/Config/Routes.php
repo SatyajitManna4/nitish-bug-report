@@ -50,8 +50,8 @@ $routes->get('reporter/','ReporterController::reporter_data');
 // $routes->get('developer_data/','DeveloperController::developer_data');
 // to show developer dashboard with store data
 $routes->get('developer/','DeveloperController::developer_data');
-$routes->get('developer/edit/(:num)','DeveloperController::developer_edit/$1');
-$routes->post('developer/update/(:num)','DeveloperController::developer_update/$1');
+$routes->get('developer/edit/(:alphanum)','DeveloperController::developer_edit/$1');
+$routes->post('developer/update/(:alphanum)','DeveloperController::developer_update/$1');
 
 
 
@@ -61,11 +61,11 @@ $routes->post('developer/update/(:num)','DeveloperController::developer_update/$
 // to show developer dashboard with store data
 $routes->get('lead_data/','LeadController::lead_data');
 $routes->get('lead/','LeadController::lead_data');
-$routes->get('lead/edit/(:num)','LeadController::lead_edit/$1');
-$routes->post('lead/update/(:num)','LeadController::lead_update/$1');
+$routes->get('lead/edit/(:alphanum)','LeadController::lead_edit/$1');
+$routes->post('lead/update/(:alphanum)','LeadController::lead_update/$1');
 $routes->get('reopen/','LeadController::reopen');
 
 
 
-$routes->get('lead/reopen/(:num)', 'LeadController::reopen_form/$1');
-$routes->post('lead/reopen_submit/(:num)', 'LeadController::reopen_submit/$1');
+$routes->get('lead/reopen/(:alphanum)', 'LeadController::reopen_form/$1');
+$routes->post('lead/reopen_submit/(:alphanum)', 'LeadController::reopen_submit/$1');

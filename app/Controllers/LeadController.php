@@ -52,34 +52,45 @@ class LeadController extends BaseController
         return view('lead_edit', ['bug' => $bug]);
     }
 
-        public function lead_update($bugs_id)
-    {
-        if (!session()->get('logged_in') || session()->get('users_role') !== 'lead') {
-            return redirect()->to('login_page');
-        }
-
-        $bugRecord = new BugModel();
-        $bug = $bugRecord->find($bugs_id);
-
-        if (!$bug) {
-            return redirect()->back()->with('error', 'Bug record not found.');
-        }
-
-        $status = $this->request->getPost('bugs_status');
-
-        // If 'reopen' is selected, go to reopen_reason.php view
-        if ($status === 'reopen') {
-            return redirect()->to('lead/reopen/' . $bugs_id);
-        }
-
-        // Otherwise update directly (e.g. 'closed')
-        $bugRecord->update($bugs_id, [
-            'bugs_status' => $status,
-            'bugs_reason' => null,
-        ]);
-
-        return redirect()->to('lead')->with('success', 'Status updated successfully!');
+    public function lead_update($bugs_id)
+{
+    if (!session()->get('logged_in') || session()->get('users_role') !== 'lead') {
+        return redirect()->to('login_page');
     }
+
+    $bugRecord = new BugModel();
+    $bug = $bugRecord->find($bugs_id);
+
+    if (!$bug) {
+        return redirect()->back()->with('error', 'Bug record not found.');
+    }
+
+    $status = $this->request->getPost('bugs_status');
+
+    // If 'reopen' is selected, go to reopen_reason.php view
+    if ($status === 'reopen') {
+        return redirect()->to('lead/reopen/' . $bugs_id);
+    }
+
+    // Validate status (leads should only be able to set 'closed' here)
+    $rules = [
+        'bugs_status' => 'required|in_list[closed]',
+    ];
+
+    if (!$this->validate($rules)) {
+        return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+    }
+
+    $data = [
+        'bugs_status' => $status,
+        'bugs_reason' => null,
+    ];
+
+    // Update directly (e.g. 'closed')
+    $bugRecord->update($bugs_id, $data);
+
+    return redirect()->to('lead')->with('success', 'Status updated successfully!');
+}
 
     // Displays reopen_reason.php
     public function reopen_form($bugs_id)
@@ -115,10 +126,9 @@ class LeadController extends BaseController
         $bugRecord->update($bugs_id, [
             'bugs_status' => 'reopen',
             'bugs_reason' => $bugs_reason,
-            'bugs_updated_at'=>new RawSql('CURRENT_TIMESTAMP'),
+            'bugs_updated_at' => new RawSql('CURRENT_TIMESTAMP'),
         ]);
 
         return redirect()->to('lead')->with('success', 'Bug reopened successfully!');
     }
-
 }

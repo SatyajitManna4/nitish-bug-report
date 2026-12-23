@@ -18,6 +18,7 @@
     <p style="color: red;"><?= esc(session()->getFlashdata('error')) ?></p>
 <?php endif; ?>
 
+
 <div class="nav">
     <div class="left">
         BUG RECORDS
