@@ -37,7 +37,7 @@
 
 <body>
 
-    <h1>welcome to Lead Dashboard</h1>
+    <h1>WELCOME TO LEAD DASHBOARD</h1>
     <?php if (session()->getFlashdata('success')): ?>
         <div class="alert alert-success">
             <span><?= esc(session()->getFlashdata('success')) ?></span>

@@ -80,10 +80,11 @@ class LeadController extends BaseController
     if (!$this->validate($rules)) {
         return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
     }
-
+    $bugs_lead_id = session()->get('users_id');
     $data = [
         'bugs_status' => $status,
         'bugs_reason' => null,
+        'bugs_lead_id' => $bugs_lead_id,
     ];
 
     // Update directly (e.g. 'closed')

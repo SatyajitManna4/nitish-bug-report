@@ -62,7 +62,9 @@ class DeveloperController extends BaseController
         }
 
         $bugRecord = new BugModel();
+        $bugs_developer_id = session()->get('users_id');
         $bug = [
+            'bugs_developer_id' => $bugs_developer_id,
             'bugs_status' => $this->request->getPost('bugs_status'),
             'bugs_updated_at' => new RawSql('CURRENT_TIMESTAMP'),
         ];

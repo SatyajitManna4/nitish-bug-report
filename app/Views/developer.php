@@ -35,7 +35,7 @@
 </head>
 <body>
 
-<h1>Welcome to Developer Dashboard</h1>
+<h1>WELCOME TO DEVELOPER DASHBOARD</h1>
 
 <?php if (session()->getFlashdata('success')): ?>
         <div class="alert alert-success">

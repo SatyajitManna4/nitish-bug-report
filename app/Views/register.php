@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,6 +53,7 @@
                 padding: 10px 12px;
                 font-size: 13px;
             }
+
             .close-btn {
                 font-size: 18px;
             }
@@ -87,11 +89,27 @@
             color: #333;
             background: none;
         }
+
+        .validation-errors {
+            background-color: #fdecea;
+            color: #b71c1c;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+            padding: 10px 15px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .validation-errors ul {
+            margin: 0;
+            padding-left: 18px;
+        }
     </style>
 </head>
+
 <body>
     <div class="auth-card">
-        <h2>Register</h2>
+        <h2>REGISTRATION PAGE</h2>
 
         <?php if (session()->getFlashdata('success')): ?>
             <div class="alert alert-success">
@@ -120,6 +138,14 @@
 
         <form action="<?= site_url('store/') ?>" method="post">
             <?= csrf_field() ?>
+                        
+            <?php if (isset($validation)): ?>
+                <div class="validation-errors">
+                    <?= $validation->listErrors() ?>
+                </div>
+            <?php endif; ?>
+
+
             <div class="form-group">
                 <label>Name</label>
                 <input type="text" name="users_name" value="<?= esc(old('users_name')) ?>" required placeholder="Name">
@@ -176,4 +202,5 @@
         }
     </script>
 </body>
+
 </html>
