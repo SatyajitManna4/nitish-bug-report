@@ -9,15 +9,26 @@
 </head>
 
 <body>
-    <?php if (session()->getFlashdata('success')): ?>
-    <p style="color: green;"><?= esc(session()->getFlashdata('success')) ?></p>
-<?php endif; ?>
-
-<?php if (session()->getFlashdata('error')): ?>
-    <p style="color: red;"><?= esc(session()->getFlashdata('error')) ?></p>
-<?php endif; ?>
     <div class="form-container">
         <h1>Bug Status Page for Lead</h1>
+
+        <?php if (session()->getFlashdata('success')): ?>
+            <div class="alert alert-success"><?= esc(session()->getFlashdata('success')) ?></div>
+        <?php endif; ?>
+
+        <?php if (session()->getFlashdata('error')): ?>
+            <div class="alert alert-error"><?= esc(session()->getFlashdata('error')) ?></div>
+        <?php endif; ?>
+
+        <?php if (session()->getFlashdata('errors')): ?>
+            <div class="alert alert-error">
+                <ul>
+                    <?php foreach (session()->getFlashdata('errors') as $error): ?>
+                        <li style="color: red;">you have to select given value.</li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
         
 
         <form action="<?= site_url('lead/update/' . $bug['bugs_id']) ?>" method="post">

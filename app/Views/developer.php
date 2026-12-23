@@ -5,10 +5,51 @@
     <meta name="viewport" content="width=\, initial-scale=1.0">
     <title>Developer Dashboard</title>
     <link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
+    <style>
+        .alert {
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .close-btn {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 20px;
+            line-height: 1;
+            margin-left: 15px;
+        }
+    </style>
 </head>
 <body>
 
 <h1>Welcome to Developer Dashboard</h1>
+
+<?php if (session()->getFlashdata('success')): ?>
+        <div class="alert alert-success">
+            <span><?= esc(session()->getFlashdata('success')) ?></span>
+            <span class="close-btn" onclick="this.parentElement.remove()">&times;</span>
+        </div>
+    <?php endif; ?>
+
+    <?php if (session()->getFlashdata('error')): ?>
+        <div class="alert alert-error">
+            <span><?= esc(session()->getFlashdata('error')) ?></span>
+            <span class="close-btn" onclick="this.parentElement.remove()">&times;</span>
+        </div>
+    <?php endif; ?>
 
 <div class="nav">
     <div class="left">
@@ -19,13 +60,6 @@
     </div>
 </div>
 
-   <?php if (session()->getFlashdata('success')): ?>
-    <p style="color: green;"><?= esc(session()->getFlashdata('success')) ?></p>
-<?php endif; ?>
-
-<?php if (session()->getFlashdata('error')): ?>
-    <p style="color: red;"><?= esc(session()->getFlashdata('error')) ?></p>
-<?php endif; ?>
 
 
 <div class="table">
@@ -35,6 +69,7 @@
             <th>BUG DESCRIPTION</th>
             <th>SEVERITY</th>
             <th>STATUS</th>
+            <th>REOPEN REASON</th>
             <th>ACTION</th>
         </tr>
         
@@ -45,6 +80,7 @@
                     <td><?= esc($bug['bugs_steps_to_reproduce']) ?></td>
                     <td><?= esc($bug['bugs_severity']) ?></td>
                     <td><?= esc($bug['bugs_status']) ?></td>
+                    <td><?= esc($bug['bugs_reason']) ?></td> 
                     <td><a href="<?= site_url('developer/edit/'.$bug['bugs_id']) ?>">edit</a></td>
                 </tr>
             <?php endforeach; ?>
