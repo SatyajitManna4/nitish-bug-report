@@ -6,6 +6,9 @@ use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\BugModel;
 use App\Models\UserModel;
+use Google\Client as GoogleClient;
+use Google\Service\Oauth2 as GoogleOauth2;
+
 
 class Auth extends BaseController
 {
@@ -107,7 +110,9 @@ class Auth extends BaseController
         $users_email = $this->request->getPost('users_email');
         $users_password = $this->request->getPost('users_password');
         $user = $model->where('users_email',$users_email)->first();
-        if($user && password_verify($users_password,$user['users_password'])){
+        // this line is extra for google login validation
+        if ($user && !empty($user['users_password']) && password_verify($users_password, $user['users_password'])) {
+        // if($user && password_verify($users_password,$user['users_password'])){
             session()->regenerate();
             session()->set([
                 'users_id'=>$user['users_id'],
@@ -160,6 +165,99 @@ class Auth extends BaseController
         return view('lead');
         }
 
+
+    private function getGoogleClient()
+        {
+            $client = new GoogleClient();
+
+            $client->setClientId(env('GOOGLE_CLIENT_ID'));
+            $client->setClientSecret(env('GOOGLE_CLIENT_SECRET'));
+            $client->setRedirectUri(env('GOOGLE_REDIRECT_URI'));
+
+            $client->addScope('email');
+            $client->addScope('profile');
+
+            return $client;
+        }
+
+    // Redirects user to Google's login screen
+    public function googleLogin()
+        {
+            $client = $this->getGoogleClient();
+            return redirect()->to($client->createAuthUrl());
+        }
+
+    // Handles Google's response after user signs in
+    public function googleCallback()
+    {
+        $code = $this->request->getGet('code');
+
+        if (!$code) {
+            return redirect()->to('login_page/')->with('error', 'Google login failed or was cancelled.');
+        }
+
+        try {
+            $client = $this->getGoogleClient();
+            $token = $client->fetchAccessTokenWithAuthCode($code);
+
+            if (isset($token['error'])) {
+                return redirect()->to('login_page/')->with('error', 'Failed to authenticate with Google.');
+            }
+
+            $client->setAccessToken($token['access_token']);
+            $googleService = new GoogleOauth2($client);
+            $googleUser = $googleService->userinfo->get();
+
+            $email    = $googleUser->email;
+            $name     = $googleUser->name;
+            $googleId = $googleUser->id;
+
+            $userModel = new UserModel();
+            $user = $userModel->where('users_email', $email)->first();
+
+            if ($user) {
+                // Existing user: link google_id if not already saved
+                if (empty($user['google_id'])) {
+                    $userModel->update($user['users_id'], ['google_id' => $googleId]);
+                }
+            } else {
+                // New user: insert into users table with default 'reporter' role
+                $newUserData = [
+                    'users_name'     => $name,
+                    'users_email'    => $email,
+                    'google_id'      => $googleId,
+                    'users_password' => null,
+                    'users_role'     => 'reporter',
+                ];
+                $userModel->insert($newUserData);
+                $user = $userModel->find($userModel->getInsertID());
+            }
+
+            // Start the exact same session your authenticate() method uses
+            session()->regenerate();
+            session()->set([
+                'users_id'   => $user['users_id'],
+                'users_role' => $user['users_role'],
+                'logged_in'  => true,
+            ]);
+
+            // Redirect by role
+            if ($user['users_role'] === 'reporter') {
+                return redirect()->to('reporter')->with('success', 'Successfully logged in as a reporter !!');
+            }
+            if ($user['users_role'] === 'developer') {
+                return redirect()->to('developer')->with('success', 'Successfully logged in as a developer !!');
+            }
+            if ($user['users_role'] === 'lead') {
+                return redirect()->to('lead')->with('success', 'Successfully logged in as a lead !!');
+            }
+
+            return redirect()->to('login_page/')->with('error', 'Invalid user role.');
+
+        } catch (\Exception $e) {
+            return redirect()->to('login_page/')->with('error', 'Google Sign-In error: ' . $e->getMessage());
+        }
+    }
 
         // public function add_bug(){
         //     return view('new_bug');

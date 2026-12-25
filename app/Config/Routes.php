@@ -69,3 +69,9 @@ $routes->get('reopen/','LeadController::reopen');
 
 $routes->get('lead/reopen/(:alphanum)', 'LeadController::reopen_form/$1');
 $routes->post('lead/reopen_submit/(:alphanum)', 'LeadController::reopen_submit/$1');
+
+
+
+// Google OAuth Routes
+$routes->get('auth/google', 'Auth::googleLogin');
+$routes->get('auth/google/callback', 'Auth::googleCallback');

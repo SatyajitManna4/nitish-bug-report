@@ -12,7 +12,7 @@ class UserModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['users_name','users_email','users_password','users_role'];
+    protected $allowedFields    = ['users_name','google_id','users_email','users_password','users_role'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
