@@ -85,6 +85,7 @@ class Auth extends BaseController
 
     if (!$this->validate($rules)) {
     return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+
     }
 
         $userModel = new UserModel();
@@ -263,8 +264,61 @@ class Auth extends BaseController
         //     return view('new_bug');
         // }
 
+
+    public function resetpassword()
+{
+    return view('reset_password');
+}
+
+public function resetpasswordStore()
+{
+    if (!session()->get('logged_in')){
+            return redirect()->to('login_page');
+        }
+
+    if ($this->request->getMethod() !== 'POST') {
+        return redirect()->to('resetpassword');
+    }
+
+    $rules = [
+        'users_password' => [
+            'rules'  => 'required|min_length[8]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/]',
+            'errors' => [
+                'required'    => 'New password is required.',
+                'min_length'  => 'Password must be at least 8 characters long.',
+                'regex_match' => 'Password must include uppercase, lowercase, a number, and a special character.',
+            ],
+        ],
+        'users_confirmpassword' => [
+            'rules'  => 'required|matches[users_password]',
+            'errors' => [
+                'required' => 'Please confirm your new password.',
+                'matches'  => 'Passwords do not match.',
+            ],
+        ],
+    ];
+
+    if (!$this->validate($rules)) {
+        return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+    }
+
+    $userModel = new UserModel();
+    $usersId = session()->get('users_id');
+
+    
+    $userModel->update($usersId, [
+        'users_password' => password_hash($this->request->getPost('users_password'), PASSWORD_DEFAULT),
+    ]);
+
+    return redirect()->to('login_page')->with('success', 'You have updated your password successfully!');
+}
+
+    
+
     
 }
+
+
 
 
 

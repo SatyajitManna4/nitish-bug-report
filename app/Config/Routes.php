@@ -29,12 +29,7 @@ $routes->post('login/','Auth::authenticate');
 // destroy the session
 $routes->get('logout/','Auth::logout');
 
-
 // $routes->get('new_bug/','Auth::add_bug');
-
-
-
-
 // -----------------------------REPORTER CONTROLLER ROUTES--------------------------
 
 $routes->get('new_bug/','ReporterController::new_bug');
@@ -53,10 +48,7 @@ $routes->get('developer/','DeveloperController::developer_data');
 $routes->get('developer/edit/(:alphanum)','DeveloperController::developer_edit/$1');
 $routes->post('developer/update/(:alphanum)','DeveloperController::developer_update/$1');
 
-
-
 // -----------------------------LEAD CONTROLLER ROUTES--------------------------
-
 
 // to show developer dashboard with store data
 $routes->get('lead_data/','LeadController::lead_data');
@@ -65,13 +57,16 @@ $routes->get('lead/edit/(:alphanum)','LeadController::lead_edit/$1');
 $routes->post('lead/update/(:alphanum)','LeadController::lead_update/$1');
 $routes->get('reopen/','LeadController::reopen');
 
-
-
 $routes->get('lead/reopen/(:alphanum)', 'LeadController::reopen_form/$1');
 $routes->post('lead/reopen_submit/(:alphanum)', 'LeadController::reopen_submit/$1');
-
-
 
 // Google OAuth Routes
 $routes->get('auth/google', 'Auth::googleLogin');
 $routes->get('auth/google/callback', 'Auth::googleCallback');
+
+// RESET PASSWORD
+$routes->get('resetpassword/','Auth::resetpassword');
+$routes->post('resetpasswordStore/','Auth::resetpasswordStore');
+
+
+

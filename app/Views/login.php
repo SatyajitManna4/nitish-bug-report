@@ -101,15 +101,51 @@
             background-color: #f8f9fa;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
+
+        .alert {
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .close-btn {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 20px;
+            line-height: 1;
+            margin-left: 15px;
+        }
     </style>
 </head>
 <body>
     <div class="auth-card">
         <h2>LOGIN PAGE</h2>
         
-        <?php if (session()->getFlashdata('error')): ?>
-            <div class="alert alert-error"><?= esc(session()->getFlashdata('error')) ?></div>
-        <?php endif; ?>
+        <?php if (session()->getFlashdata('success')): ?>
+        <div class="alert alert-success">
+            <span><?= esc(session()->getFlashdata('success')) ?></span>
+            <span class="close-btn" onclick="this.parentElement.remove()">&times;</span>
+        </div>
+    <?php endif; ?>
+
+    <?php if (session()->getFlashdata('error')): ?>
+        <div class="alert alert-error">
+            <span><?= esc(session()->getFlashdata('error')) ?></span>
+            <span class="close-btn" onclick="this.parentElement.remove()">&times;</span>
+        </div>
+    <?php endif; ?>
 
         <form action="<?= site_url('login/') ?>" method="post">
             <?= csrf_field() ?>

@@ -53,6 +53,7 @@
     <div class="nav">
         <div class="left">BUG RECORDS</div>
         <div class="right">
+            <a href="<?= site_url('resetpassword/') ?>">RESET PASSWORD</a>
             <a href="<?= site_url('new_bug/') ?>">NEW BUG</a>
             <a href="<?= site_url('logout') ?>">LOGOUT</a>
         </div>
